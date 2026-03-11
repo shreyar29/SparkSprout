@@ -62,26 +62,26 @@ export default function TeacherDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50/50 pb-20">
-      <header className="bg-white p-6 rounded-b-[2.5rem] shadow-sm border-b border-slate-100">
-        <div className="container max-w-6xl mx-auto flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-secondary/20 flex items-center justify-center shadow-inner">
-              <GraduationCap className="w-8 h-8 text-secondary" />
+    <div className="min-h-screen bg-slate-50/50 pb-20 safe-area-inset">
+      <header className="bg-white p-4 sm:p-6 rounded-b-[2.5rem] shadow-sm border-b border-slate-100 sticky top-0 z-50">
+        <div className="container max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-secondary/20 flex items-center justify-center shadow-inner">
+              <GraduationCap className="w-6 h-6 sm:w-8 sm:h-8 text-secondary" />
             </div>
             <div>
-              <h1 className="text-2xl font-black text-slate-800 tracking-tight">Teacher Console</h1>
-              <p className="text-sm font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+              <h1 className="text-lg sm:text-2xl font-black text-slate-800 tracking-tight">Teacher Console</h1>
+              <p className="text-[10px] sm:text-sm font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-green-400"></span>
                 Hi, {user?.username}
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
               <DialogTrigger asChild>
-                <Button className="rounded-2xl bg-secondary hover:bg-secondary/90 shadow-md text-white font-bold h-12 px-6 transition-all active:scale-95">
-                  <Plus className="w-5 h-5 mr-2" /> New Quiz
+                <Button className="rounded-2xl bg-secondary hover:bg-secondary/90 shadow-md text-white font-bold h-10 sm:h-12 px-4 sm:px-6 transition-all active:scale-95 text-xs sm:text-sm">
+                  <Plus className="w-4 h-4 sm:w-5 sm:h-5 sm:mr-2" /> <span className="hidden sm:inline">New Quiz</span>
                 </Button>
               </DialogTrigger>
               <DialogContent className="sm:max-w-[425px] rounded-[2rem]">
@@ -143,15 +143,15 @@ export default function TeacherDashboard() {
               variant="outline" 
               size="icon" 
               onClick={() => signOut()} 
-              className="w-12 h-12 rounded-2xl border-red-50 text-red-400 hover:bg-red-500 hover:text-white transition-all shadow-sm"
+              className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl border-red-50 text-red-400 hover:bg-red-500 hover:text-white transition-all shadow-sm"
             >
-              <LogOut className="w-5 h-5" />
+              <LogOut className="w-4 h-4 sm:w-5 sm:h-5" />
             </Button>
           </div>
         </div>
       </header>
 
-      <main className="container max-w-6xl mx-auto p-6 space-y-12 mt-6">
+      <main className="container max-w-6xl mx-auto p-4 sm:p-6 space-y-8 sm:space-y-12 mt-4 sm:mt-6">
         <section className="space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 px-2">
             <div>

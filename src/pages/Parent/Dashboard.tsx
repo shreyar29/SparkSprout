@@ -22,16 +22,16 @@ export default function ParentDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] pb-24">
-      <header className="bg-white p-8 rounded-b-[3.5rem] shadow-sm border-b border-slate-100">
+    <div className="min-h-screen bg-[#F8FAFC] pb-24 safe-area-inset">
+      <header className="bg-white p-6 sm:p-8 rounded-b-[3.5rem] shadow-sm border-b border-slate-100 sticky top-0 z-50">
         <div className="container max-w-6xl mx-auto flex items-center justify-between gap-4">
-          <div className="flex items-center gap-6">
-            <div className="w-16 h-16 rounded-[1.5rem] bg-secondary/10 flex items-center justify-center text-3xl shadow-inner ring-1 ring-secondary/20">
+          <div className="flex items-center gap-4 sm:gap-6">
+            <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-[1.5rem] bg-secondary/10 flex items-center justify-center text-2xl sm:text-3xl shadow-inner ring-1 ring-secondary/20">
               👨‍👩‍👧
             </div>
             <div>
-              <h1 className="text-2xl font-black text-slate-800 tracking-tight leading-none">Parent Portal</h1>
-              <p className="text-sm font-bold text-slate-400 uppercase tracking-widest mt-2 flex items-center gap-2">
+              <h1 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight leading-none">Parent Portal</h1>
+              <p className="text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-widest mt-2 flex items-center gap-2">
                 <Users className="w-3 h-3 text-primary" />
                 Logged in as {user?.username}
               </p>
@@ -41,15 +41,15 @@ export default function ParentDashboard() {
             variant="outline" 
             size="icon" 
             onClick={() => signOut()} 
-            className="w-14 h-14 rounded-2xl border-2 border-red-50 text-red-400 hover:bg-red-500 hover:text-white transition-all shadow-sm"
+            className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border-2 border-red-50 text-red-400 hover:bg-red-500 hover:text-white transition-all shadow-sm"
           >
-            <LogOut className="w-5 h-5" />
+            <LogOut className="w-4 h-4 sm:w-5 sm:h-5" />
           </Button>
         </div>
       </header>
 
-      <main className="container max-w-6xl mx-auto p-6 space-y-12 mt-8">
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <main className="container max-w-6xl mx-auto p-4 sm:p-6 space-y-8 sm:space-y-12 mt-6 sm:mt-8">
+        <section className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           <Card className="rounded-[2.5rem] border-none shadow-sm bg-white overflow-hidden group">
             <CardContent className="p-8 space-y-2">
               <div className="p-2 rounded-xl bg-primary/10 w-fit">

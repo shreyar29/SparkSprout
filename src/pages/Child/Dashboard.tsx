@@ -15,8 +15,8 @@ export default function ChildDashboard() {
   const totalStars = scores.reduce((acc, s) => acc + s.stars, 0);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] pb-24">
-      <header className="bg-white p-8 rounded-b-[3.5rem] shadow-sm border-b border-slate-100">
+    <div className="min-h-screen bg-[#F8FAFC] pb-24 safe-area-inset">
+      <header className="bg-white p-6 sm:p-8 rounded-b-[3.5rem] shadow-sm border-b border-slate-100 sticky top-0 z-50">
         <div className="container max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-6">
             <div className="w-20 h-20 rounded-[2rem] bg-gradient-to-br from-primary/30 to-secondary/30 flex items-center justify-center text-4xl shadow-inner animate-pulse">
@@ -51,40 +51,40 @@ export default function ChildDashboard() {
         </div>
       </header>
 
-      <main className="container max-w-5xl mx-auto p-6 space-y-12 mt-8">
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <main className="container max-w-5xl mx-auto p-4 sm:p-6 space-y-8 sm:space-y-12 mt-6 sm:mt-8">
+        <section className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           <Card className="rounded-[2.5rem] border-none bg-white shadow-sm overflow-hidden group hover:shadow-md transition-all">
-            <CardContent className="p-8 flex items-center gap-6">
-              <div className="w-16 h-16 rounded-3xl bg-yellow-50 flex items-center justify-center">
-                <Star className="w-10 h-10 text-yellow-400 fill-yellow-400 group-hover:scale-110 transition-transform" />
+            <CardContent className="p-4 sm:p-8 flex items-center gap-3 sm:gap-6">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl sm:rounded-3xl bg-yellow-50 flex items-center justify-center flex-shrink-0">
+                <Star className="w-6 h-6 sm:w-10 sm:h-10 text-yellow-400 fill-yellow-400 group-hover:scale-110 transition-transform" />
               </div>
               <div>
-                <p className="text-4xl font-black text-slate-800">{totalStars}</p>
-                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Stars Collected</p>
+                <p className="text-2xl sm:text-4xl font-black text-slate-800 leading-none">{totalStars}</p>
+                <p className="text-[9px] sm:text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Stars</p>
               </div>
             </CardContent>
           </Card>
           
           <Card className="rounded-[2.5rem] border-none bg-white shadow-sm overflow-hidden group hover:shadow-md transition-all">
-            <CardContent className="p-8 flex items-center gap-6">
-              <div className="w-16 h-16 rounded-3xl bg-primary/10 flex items-center justify-center">
-                <Sparkles className="w-10 h-10 text-primary group-hover:rotate-12 transition-transform" />
+            <CardContent className="p-4 sm:p-8 flex items-center gap-3 sm:gap-6">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl sm:rounded-3xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <Sparkles className="w-6 h-6 sm:w-10 sm:h-10 text-primary group-hover:rotate-12 transition-transform" />
               </div>
               <div>
-                <p className="text-4xl font-black text-slate-800">{achievements.length}</p>
-                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Badges Earned</p>
+                <p className="text-2xl sm:text-4xl font-black text-slate-800 leading-none">{achievements.length}</p>
+                <p className="text-[9px] sm:text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Badges</p>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="rounded-[2.5rem] border-none bg-white shadow-sm overflow-hidden group hover:shadow-md transition-all hidden lg:block">
-            <CardContent className="p-8 flex items-center gap-6">
-              <div className="w-16 h-16 rounded-3xl bg-secondary/10 flex items-center justify-center">
-                <Target className="w-10 h-10 text-secondary group-hover:scale-110 transition-transform" />
+          <Card className="rounded-[2.5rem] border-none bg-white shadow-sm overflow-hidden group hover:shadow-md transition-all col-span-2 lg:col-span-1">
+            <CardContent className="p-4 sm:p-8 flex items-center gap-3 sm:gap-6">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl sm:rounded-3xl bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                <Target className="w-6 h-6 sm:w-10 sm:h-10 text-secondary group-hover:scale-110 transition-transform" />
               </div>
               <div>
-                <p className="text-4xl font-black text-slate-800">{scores.length}</p>
-                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Games Played</p>
+                <p className="text-2xl sm:text-4xl font-black text-slate-800 leading-none">{scores.length}</p>
+                <p className="text-[9px] sm:text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Games</p>
               </div>
             </CardContent>
           </Card>
@@ -97,7 +97,7 @@ export default function ChildDashboard() {
             </div>
             <h2 className="text-3xl font-black text-slate-800 uppercase tracking-tighter">Choose Your Adventure!</h2>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
             {activities.map((act) => (
               <GameCard 
                 key={act.id}

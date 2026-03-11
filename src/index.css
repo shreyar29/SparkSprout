@@ -109,6 +109,21 @@ All colors MUST be HSL.
   .animate-slide-in {
     animation: slide-in 0.5s ease-out forwards;
   }
+  .safe-area-inset {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  /* Mobile touch optimization */
+  @media (hover: none) and (pointer: coarse) {
+    * {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+    }
+    
+    button, a {
+      touch-action: manipulation;
+    }
+  }
 }
 
 @keyframes fade-in {
