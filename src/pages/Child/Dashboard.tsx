@@ -1,9 +1,8 @@
 import { useAuth } from '@/contexts/AuthContext';
 import { GameCard } from '@/components/games/GameCard';
 import { localDb } from '@/db/local';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Trophy, Star, LogOut, ChartBar } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Trophy, Star, LogOut, ChartBar, Sparkles, Target, Zap, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 
@@ -12,108 +11,127 @@ export default function ChildDashboard() {
   const navigate = useNavigate();
   const scores = localDb.getScores(user?.id);
   const achievements = localDb.getAchievements(user?.id || '');
+  const activities = localDb.getActivities();
   const totalStars = scores.reduce((acc, s) => acc + s.stars, 0);
 
   return (
-    <div className="min-h-screen bg-secondary/10 pb-20">
-      <header className="bg-white p-6 rounded-b-[3rem] shadow-xl border-b-4 border-primary/20">
-        <div className="container max-w-4xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-3xl shadow-lg ring-4 ring-primary/20">
+    <div className="min-h-screen bg-[#F8FAFC] pb-24">
+      <header className="bg-white p-8 rounded-b-[3.5rem] shadow-sm border-b border-slate-100">
+        <div className="container max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-6">
+            <div className="w-20 h-20 rounded-[2rem] bg-gradient-to-br from-primary/30 to-secondary/30 flex items-center justify-center text-4xl shadow-inner animate-pulse">
               🧒
             </div>
-            <div>
-              <h1 className="text-2xl font-black text-gray-800 tracking-tight">Hi, {user?.username}! 🌟</h1>
-              <p className="text-sm font-bold text-primary uppercase tracking-widest">Class {user?.childClass || 1} Student</p>
+            <div className="text-center sm:text-left">
+              <h1 className="text-3xl font-black text-slate-800 tracking-tight leading-none">Hello, <br/><span className="text-primary">{user?.username}!</span> 👋</h1>
+              <div className="flex items-center gap-2 mt-2 justify-center sm:justify-start">
+                <span className="px-3 py-1 bg-secondary/10 text-secondary text-[10px] font-black uppercase tracking-widest rounded-full">Class {user?.childClass || 1}</span>
+                <span className="px-3 py-1 bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest rounded-full">Active Explorer</span>
+              </div>
             </div>
           </div>
-          <div className="flex gap-2">
+          <div className="flex items-center gap-3">
             <Button 
               variant="outline" 
-              size="icon" 
               onClick={() => navigate('/leaderboard')}
-              className="rounded-full border-2 border-primary/30 text-primary hover:bg-primary hover:text-white shadow-md"
+              className="rounded-2xl border-2 border-slate-100 h-14 px-6 font-black uppercase tracking-widest text-xs hover:bg-slate-50 transition-all active:scale-95 shadow-sm flex items-center gap-2"
             >
-              <Trophy className="w-6 h-6" />
+              <Trophy className="w-5 h-5 text-yellow-500" />
+              Hall of Fame
             </Button>
             <Button 
               variant="outline" 
               size="icon" 
               onClick={() => signOut()}
-              className="rounded-full border-2 border-red-200 text-red-500 hover:bg-red-500 hover:text-white shadow-md"
+              className="w-14 h-14 rounded-2xl border-2 border-red-50 text-red-400 hover:bg-red-50 hover:text-red-500 transition-all shadow-sm"
             >
-              <LogOut className="w-6 h-6" />
+              <LogOut className="w-5 h-5" />
             </Button>
           </div>
         </div>
       </header>
 
-      <main className="container max-w-4xl mx-auto p-6 space-y-12 mt-6">
-        <section className="grid grid-cols-2 gap-4">
-          <Card className="rounded-[2rem] border-4 border-primary bg-white shadow-xl overflow-hidden group">
-            <CardContent className="p-6 flex flex-col items-center text-center space-y-2">
-              <Star className="w-12 h-12 text-yellow-400 fill-yellow-400 group-hover:scale-125 transition-transform" />
+      <main className="container max-w-5xl mx-auto p-6 space-y-12 mt-8">
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <Card className="rounded-[2.5rem] border-none bg-white shadow-sm overflow-hidden group hover:shadow-md transition-all">
+            <CardContent className="p-8 flex items-center gap-6">
+              <div className="w-16 h-16 rounded-3xl bg-yellow-50 flex items-center justify-center">
+                <Star className="w-10 h-10 text-yellow-400 fill-yellow-400 group-hover:scale-110 transition-transform" />
+              </div>
               <div>
-                <span className="text-4xl font-black text-gray-800">{totalStars}</span>
-                <p className="text-xs font-black text-gray-400 uppercase tracking-widest">Total Stars</p>
+                <p className="text-4xl font-black text-slate-800">{totalStars}</p>
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Stars Collected</p>
               </div>
             </CardContent>
           </Card>
-          <Card className="rounded-[2rem] border-4 border-secondary bg-white shadow-xl overflow-hidden group">
-            <CardContent className="p-6 flex flex-col items-center text-center space-y-2">
-              <Trophy className="w-12 h-12 text-secondary group-hover:rotate-12 transition-transform" />
+          
+          <Card className="rounded-[2.5rem] border-none bg-white shadow-sm overflow-hidden group hover:shadow-md transition-all">
+            <CardContent className="p-8 flex items-center gap-6">
+              <div className="w-16 h-16 rounded-3xl bg-primary/10 flex items-center justify-center">
+                <Sparkles className="w-10 h-10 text-primary group-hover:rotate-12 transition-transform" />
+              </div>
               <div>
-                <span className="text-4xl font-black text-gray-800">{achievements.length}</span>
-                <p className="text-xs font-black text-gray-400 uppercase tracking-widest">Badges</p>
+                <p className="text-4xl font-black text-slate-800">{achievements.length}</p>
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Badges Earned</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-[2.5rem] border-none bg-white shadow-sm overflow-hidden group hover:shadow-md transition-all hidden lg:block">
+            <CardContent className="p-8 flex items-center gap-6">
+              <div className="w-16 h-16 rounded-3xl bg-secondary/10 flex items-center justify-center">
+                <Target className="w-10 h-10 text-secondary group-hover:scale-110 transition-transform" />
+              </div>
+              <div>
+                <p className="text-4xl font-black text-slate-800">{scores.length}</p>
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Games Played</p>
               </div>
             </CardContent>
           </Card>
         </section>
 
-        <section className="space-y-6">
-          <div className="flex items-center justify-between px-2">
-            <h2 className="text-3xl font-black text-gray-800 uppercase tracking-tighter">My Fun Games 🕹️</h2>
+        <section className="space-y-8">
+          <div className="flex items-center gap-3 px-2">
+            <div className="p-2 rounded-xl bg-primary/20">
+              <Zap className="w-6 h-6 text-primary" />
+            </div>
+            <h2 className="text-3xl font-black text-slate-800 uppercase tracking-tighter">Choose Your Adventure!</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <GameCard 
-              title="Math Quiz" 
-              icon="🧮" 
-              description="Add and subtract numbers!" 
-              gameType="math" 
-              color="bg-white border-primary/20 hover:border-primary"
-            />
-            <GameCard 
-              title="Spelling" 
-              icon="🐝" 
-              description="Learn new words and icons!" 
-              gameType="spelling" 
-              color="bg-white border-secondary/20 hover:border-secondary"
-            />
-            <GameCard 
-              title="Memory" 
-              icon="🧠" 
-              description="Test your brain memory!" 
-              gameType="memory" 
-              color="bg-white border-yellow-200 hover:border-yellow-400"
-            />
-            <GameCard 
-              title="Alphabet" 
-              icon="🔤" 
-              description="Find letters and have fun!" 
-              gameType="alphabet" 
-              color="bg-white border-green-200 hover:border-green-400"
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {activities.map((act) => (
+              <GameCard 
+                key={act.id}
+                title={act.title} 
+                icon={act.type === 'math' ? '🧮' : act.type === 'spelling' ? '🐝' : act.type === 'memory' ? '🧠' : '🔤'} 
+                description={act.description} 
+                gameType={act.type} 
+                color="bg-white hover:ring-4 ring-slate-100 border-none"
+              />
+            ))}
+            {activities.length === 0 && (
+               <div className="col-span-full py-20 bg-white rounded-[3rem] border border-dashed border-slate-200 flex flex-col items-center justify-center space-y-4">
+                  <BookOpen className="w-12 h-12 text-slate-200" />
+                  <p className="text-sm font-black text-slate-300 uppercase tracking-widest italic">No activities assigned yet!</p>
+               </div>
+            )}
           </div>
         </section>
 
         {achievements.length > 0 && (
-          <section className="space-y-6">
-            <h2 className="text-3xl font-black text-gray-800 uppercase tracking-tighter">My Achievements 🏆</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <section className="space-y-8">
+            <div className="flex items-center gap-3 px-2">
+              <div className="p-2 rounded-xl bg-secondary/20">
+                <BookOpen className="w-6 h-6 text-secondary" />
+              </div>
+              <h2 className="text-3xl font-black text-slate-800 uppercase tracking-tighter">My Trophy Case</h2>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-6">
               {achievements.map((ach) => (
-                <div key={ach.id} className="bg-white p-4 rounded-3xl border-2 border-dashed border-primary/30 flex flex-col items-center text-center space-y-2 shadow-sm">
-                  <span className="text-5xl">{ach.icon}</span>
-                  <p className="text-sm font-black text-gray-700">{ach.title}</p>
+                <div key={ach.id} className="bg-white p-6 rounded-[2.5rem] border border-slate-100 flex flex-col items-center text-center space-y-3 shadow-sm hover:shadow-md transition-all group cursor-pointer">
+                  <div className="w-16 h-16 rounded-full bg-slate-50 flex items-center justify-center text-4xl group-hover:scale-125 transition-transform">
+                    {ach.icon}
+                  </div>
+                  <p className="text-xs font-black text-slate-700 uppercase tracking-tight leading-tight">{ach.title}</p>
                 </div>
               ))}
             </div>

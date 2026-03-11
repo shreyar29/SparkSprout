@@ -2,8 +2,70 @@ import { GameScore, Achievement, LeaderboardEntry } from '@/types/index';
 
 const SCORES_KEY = 'sparksprout_scores';
 const ACHIEVEMENTS_KEY = 'sparksprout_achievements';
+const ACTIVITIES_KEY = 'sparksprout_activities';
+
+export interface Activity {
+  id: string;
+  type: 'math' | 'spelling' | 'memory' | 'alphabet';
+  title: string;
+  description: string;
+  data: any; // Questions or words
+  createdAt: string;
+}
 
 export const localDb = {
+  getActivities: (): Activity[] => {
+    const data = localStorage.getItem(ACTIVITIES_KEY);
+    if (data) return JSON.parse(data);
+    
+    const defaults: Activity[] = [
+      {
+        id: 'default-math',
+        type: 'math',
+        title: 'Basic Addition',
+        description: 'Practice adding numbers from 1 to 20!',
+        data: {},
+        createdAt: new Date().toISOString()
+      },
+      {
+        id: 'default-spelling',
+        type: 'spelling',
+        title: 'Animal Words',
+        description: 'Learn to spell your favorite animals!',
+        data: {},
+        createdAt: new Date().toISOString()
+      },
+      {
+        id: 'default-memory',
+        type: 'memory',
+        title: 'Brain Flex',
+        description: 'Master your memory with icons!',
+        data: {},
+        createdAt: new Date().toISOString()
+      }
+    ];
+    localStorage.setItem(ACTIVITIES_KEY, JSON.stringify(defaults));
+    return defaults;
+  },
+
+  addActivity: (activity: Omit<Activity, 'id' | 'createdAt'>) => {
+    const list = localDb.getActivities();
+    const newItem: Activity = {
+      ...activity,
+      id: crypto.randomUUID(),
+      createdAt: new Date().toISOString()
+    };
+    list.push(newItem);
+    localStorage.setItem(ACTIVITIES_KEY, JSON.stringify(list));
+    return newItem;
+  },
+
+  deleteActivity: (id: string) => {
+    const list = localDb.getActivities();
+    const newList = list.filter(a => a.id !== id);
+    localStorage.setItem(ACTIVITIES_KEY, JSON.stringify(newList));
+  },
+
   getScores: (userId?: string): GameScore[] => {
     const scores = localStorage.getItem(SCORES_KEY);
     const allScores: GameScore[] = scores ? JSON.parse(scores) : [];
@@ -23,6 +85,30 @@ export const localDb = {
     allScores.push(newScore);
     localStorage.setItem(SCORES_KEY, JSON.stringify(allScores));
     return newScore;
+  },
+
+  resetScores: (userId: string) => {
+    const allScores = localDb.getScores();
+    const newList = allScores.filter(s => s.userId !== userId);
+    localStorage.setItem(SCORES_KEY, JSON.stringify(newList));
+  },
+
+  deleteUser: (userId: string) => {
+    const usersStr = localStorage.getItem('sparksprout_users');
+    if (usersStr) {
+      const users = JSON.parse(usersStr);
+      const newUsers = users.filter((u: any) => u.id !== userId);
+      localStorage.setItem('sparksprout_users', JSON.stringify(newUsers));
+    }
+    localDb.resetScores(userId);
+    // Remove current user from storage if it's the one being deleted
+    const currentUserStr = localStorage.getItem('sparksprout_current_user');
+    if (currentUserStr) {
+      const currentUser = JSON.parse(currentUserStr);
+      if (currentUser.id === userId) {
+        localStorage.removeItem('sparksprout_current_user');
+      }
+    }
   },
 
   getAchievements: (userId: string): Achievement[] => {
